@@ -1,6 +1,6 @@
 # Local RAG Prototype
 
-社内ドキュメント向けのローカルRAGプロトタイプです。  
+ナレッジベース向けのローカルRAGプロトタイプです。  
 `Ollama` を LLM / Embedding に使い、`Qdrant` をベクターストアとして使います。
 
 Python 側は標準ライブラリのみで実装しているため、まずは Docker で 2 サービスを起動すれば動かせます。
@@ -33,8 +33,6 @@ make up
 make pull-models
 ```
 
-`llama3.2:3b` は軽めの会話モデルです。精度優先なら別モデルに差し替えてください。
-
 ## インデックス作成
 
 まずはサンプル文書を取り込みます。
@@ -49,7 +47,6 @@ python3 app/rag_cli.py ingest sample_docs
 make ingest-sample
 ```
 
-社内文書を試す場合は `.md` または `.txt` を置いたディレクトリを指定してください。
 
 ```bash
 python3 app/rag_cli.py ingest /path/to/internal-docs
@@ -94,10 +91,3 @@ export QDRANT_COLLECTION=company_docs
 export RAG_CHUNK_SIZE=900
 export RAG_CHUNK_OVERLAP=120
 ```
-
-## 次にやるとよいこと
-
-- PDF / DOCX ローダー追加
-- メタデータ検索追加
-- 回答ログ保存
-- 簡単なWeb UI追加
